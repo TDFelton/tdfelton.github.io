@@ -247,6 +247,54 @@
 
           <article class="project">
             <div class="project-head">
+              <h3 class="project-title">Picking the Right Reliever: Learning Favorable Matchups</h3>
+              <span class="badge badge-shipped">Complete · Course project</span>
+            </div>
+            <p class="project-tagline">A deep-learning matchup model that ranks a bullpen&apos;s available relievers by how well each one fits the upcoming batters — not by who is best overall.</p>
+            <p class="prose">
+              Managers rarely have head-to-head history to go on: in 2026, 45% of relief plate appearances were
+              between a batter and pitcher who hadn&apos;t faced each other since at least 2019. The standard public
+              tools, log5 and platoon splits, combine overall numbers and handedness but never look at what a
+              reliever throws or how a particular hitter handles pitches like it. Built as my final project for
+              DATA 442 (Neural Networks &amp; Deep Learning), this model predicts each plate appearance&apos;s xwOBA
+              as a learned adjustment to log5. Its core is cross-attention: each of the reliever&apos;s last 512
+              pitches searches the batter&apos;s last 1,500 pitches, plus pitches seen by his 25 most similar
+              hitters, for the ones closest in speed, spin, movement, release, and location, and checks what he did
+              with them. A graph neural network describes each pitch type relative to the rest of the arsenal, since
+              an 85 mph changeup plays differently off a 98 mph fastball than off a 92 mph one. Subtracting each
+              reliever&apos;s average adjustment against a fixed 50-batter panel turns predictions into a matchup
+              score that separates fit from overall quality.
+            </p>
+            <p class="prose">
+              Trained on Statcast 2021–2024, with design choices made on 2025 and the final version checked on 2026,
+              the model predicted plate appearances better than log5, platoon splits, and the same network without
+              the batter&apos;s pitch history, with every 95% game-cluster bootstrap interval excluding zero. The real
+              test was historical bullpen decisions, about 14,500 scored relief appearances a season: relievers the
+              model ranked in the top quarter of the available bullpen beat their own full-season numbers by more
+              than those in its bottom quarter — about 4.6% in xwOBA allowed, 6–7% in strikeout rate, and 11–18% in
+              runs allowed per nine, significant on every measure in both seasons. The gap held after adjusting for
+              game situation, and the part of the score unrelated to handedness still predicted results within the
+              same bullpen.
+            </p>
+            <p class="prose">
+              The negative results are reported alongside: the arsenal graph ranked relievers better than attention
+              alone in 2025 but not clearly in 2026, a VAE meant to learn pitch families without labels failed to
+              recover them, and recent workload added no predictive value. The model also can&apos;t see what
+              managers can — injuries, fatigue, who is warming up — so it measures fit, not who will pitch best.
+              The ideas and design were my own; an AI coding assistant (Claude) wrote most of the code.
+            </p>
+            <ul class="tag-row" aria-label="Technologies">
+              <li>Python</li><li>PyTorch</li><li>Cross-attention</li><li>Graph neural networks</li>
+              <li>Statcast</li><li>pybaseball</li><li>xwOBA</li><li>Bootstrap inference</li><li>AI-assisted (Claude)</li>
+            </ul>
+            <p class="project-links">
+              <a href="https://github.com/TDFelton/favorable_matchups" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TDFelton/favorable_matchups/blob/main/report/report.pdf" target="_blank" rel="noopener">Full report (PDF) →</a>
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
               <h3 class="project-title">Free-Agent Contract Valuation Model</h3>
               <span class="badge badge-shipped">Complete · Personal</span>
             </div>
@@ -460,19 +508,31 @@
             </div>
             <div class="course">
               <p class="course-code">DATA 446</p>
-              <p class="course-name">Generative AI <span class="inprog">· in progress</span></p>
+              <p class="course-name">Generative AI</p>
             </div>
             <div class="course">
               <p class="course-code">DATA 442</p>
-              <p class="course-name">Neural Networks &amp; Deep Learning <span class="inprog">· Fall 2026</span></p>
+              <p class="course-name">Neural Networks &amp; Deep Learning</p>
             </div>
             <div class="course">
               <p class="course-code">DATA 448</p>
-              <p class="course-name">Reinforcement Learning <span class="inprog">· Fall 2026</span></p>
+              <p class="course-name">Reinforcement Learning</p>
             </div>
             <div class="course">
               <p class="course-code">DATA 451</p>
-              <p class="course-name">AI Systems <span class="inprog">· Fall 2026</span></p>
+              <p class="course-name">AI Systems</p>
+            </div>
+            <div class="course">
+              <p class="course-code">DATA 440</p>
+              <p class="course-name">Bayesian Reasoning in Data Science <span class="inprog">· Spring 2027</span></p>
+            </div>
+            <div class="course">
+              <p class="course-code">CSCI 241</p>
+              <p class="course-name">Data Structures <span class="inprog">· Spring 2027</span></p>
+            </div>
+            <div class="course">
+              <p class="course-code">DATA 202</p>
+              <p class="course-name">AI &amp; Data Ethics <span class="inprog">· Spring 2027</span></p>
             </div>
             <div class="course">
               <p class="course-code">MATH 212</p>
