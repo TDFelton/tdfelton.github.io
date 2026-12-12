@@ -159,6 +159,21 @@
                 Produced integrated scouting reports — combining Google Sheets analytics and video — via python integration,
                 for 10–20 opponents per season, delivered to coaching staff and players ahead of each series.
               </li>
+              <li>
+                Built a Python tool that converts TrackMan Pitcher Report data into settings for a Spinball iPitch
+                pitching machine so it can mimic specific pitchers. It generates two versions per pitcher: one from
+                TrackMan&apos;s total spin, spin direction, and velocity, and one following the iPitch manual&apos;s
+                spin × efficiency convention, with efficiency set to reproduce each pitch&apos;s movement as closely as possible.
+              </li>
+              <li>
+                Built TrackMan-based development plans for 10 hitters, identifying where each one struggles and
+                translating the data into terms players and coaches can act on.
+              </li>
+              <li>
+                Built an Excel roster and budget tracker for planning scholarship and NIL spending. It totals each
+                player&apos;s funding against the scholarship budget, NIL budget, and roster-spot limit, and feeds a
+                depth-chart visual that lists players by position and depth order with how they bat and throw.
+              </li>
             </ul>
           </article>
 
@@ -245,10 +260,10 @@
             </p>
           </article>
 
-          <article class="project">
+          <article class="project project-featured">
             <div class="project-head">
               <h3 class="project-title">Picking the Right Reliever: Learning Favorable Matchups</h3>
-              <span class="badge badge-shipped">Complete · Course project</span>
+              <span class="badge badge-featured">Featured</span>
             </div>
             <p class="project-tagline">A deep-learning matchup model that ranks a bullpen&apos;s available relievers by how well each one fits the upcoming batters — not by who is best overall.</p>
             <p class="prose">
@@ -274,7 +289,8 @@
               than those in its bottom quarter — about 4.6% in xwOBA allowed, 6–7% in strikeout rate, and 11–18% in
               runs allowed per nine, significant on every measure in both seasons. The gap held after adjusting for
               game situation, and the part of the score unrelated to handedness still predicted results within the
-              same bullpen.
+              same bullpen. The methods, tables, and figures are in the
+              <a href="https://github.com/TDFelton/favorable_matchups/blob/main/report/report.pdf" target="_blank" rel="noopener">full report</a>.
             </p>
             <p class="prose">
               The negative results are reported alongside: the arsenal graph ranked relievers better than attention
