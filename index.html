@@ -259,6 +259,51 @@
 
           <article class="project">
             <div class="project-head">
+              <h3 class="project-title">Bunting as Reputation Investment: When Should a Batter Bunt?</h3>
+              <span class="badge badge-shipped">Complete · Course project</span>
+            </div>
+            <p class="project-tagline">A reputation-augmented MDP that asks whether a bunt today changes how defenses and pitchers treat a hitter later.</p>
+            <p class="prose">
+              Bunts are usually judged one plate appearance at a time, but opponents notice: a hitter who bunts
+              often may see the infield move in and pitchers throw more strikes. Built as my solo final project for
+              DATA 448 (Reinforcement Learning), this model gives each of 612 MLB hitters his own Markov decision
+              process. The state holds the base-out situation, the infield alignment, and the opponent&apos;s belief
+              about how often he bunts, measured as the share of his last 200 plate appearances with a bunt attempt.
+              Rewards are RE24 run values computed exactly by a pitch-by-pitch simulator in which pitch location,
+              alignment, and third-base depth all respond to that belief. The simulator is built from 733,328
+              Statcast plate appearances (2023–2026), fit on 2023–2025 with 2026 held out for validation.
+            </p>
+            <p class="prose">
+              Policy iteration solves every hitter&apos;s MDP exactly, and value iteration agrees with it in every
+              state for all 612. The main finding is that a bunting reputation is mostly a cost: the optimal policy
+              bunts less than a short-sighted one for 557 of 612 hitters, and planning ahead is worth a median of
+              0.73 runs per 600 PAs. Tabular Q-learning was then graded against the exact optimum (30 hitters,
+              20 seeds, 100 million simulated PAs each). The learner that saw the belief in 10 coarse ranges did
+              best, with a mean loss of 0.21 runs per 600 PAs against 0.42 for the learner that saw it exactly,
+              because the finer state spread the same experience across ten times as many cells. In a 28&#8209;PA playoff
+              series solved by backward induction, the optimal plan bunts more, since most of a bunt&apos;s
+              reputation cost arrives after the series ends.
+            </p>
+            <p class="prose">
+              The limits are stated in the report. Real bunts are chosen by the hitter, so raw outcomes overvalue
+              them: the first full environment bunted in a median 58% of PAs, which led to a per-hitter bunt skill,
+              a speed effect, a third-base-depth safe rate, and a season cap of 17.25%. Advised and real bunt rates
+              rank-correlate at only 0.30, the advice is sensitive to a bunt&apos;s value (taking 0.01 runs off every
+              bunt halves the mean advised rate), and the playoff bunt counts are read as an upper bound. All results
+              are associations inside a fitted model, not causal effects. The research question and every modeling
+              decision were mine; an AI coding assistant (Claude) wrote and tested the code.
+            </p>
+            <ul class="tag-row" aria-label="Methods and tools">
+              <li>Python</li><li>Markov decision processes</li><li>Dynamic programming</li><li>Q-learning</li>
+              <li>Statcast</li><li>pybaseball</li><li>RE24 run values</li><li>AI-assisted (Claude)</li>
+            </ul>
+            <p class="project-links">
+              <a href="bunt-reputation-report.pdf" target="_blank" rel="noopener">Full report (PDF) →</a>
+            </p>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
               <h3 class="project-title">MLB Pitch Quality (Stuff+) Evaluation System</h3>
               <span class="badge badge-shipped">Complete · Personal</span>
             </div>
